@@ -1,0 +1,22 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.fruitproof.whatnext",
+      "sha256_cert_fingerprints": [
+        "A6:BA:1A:AF:E3:B4:73:F7:D2:5E:70:40:94:7C:CE:15:CB:94:4E:AB:A8:6A:98:61:B5:EE:D9:DC:47:C8:73:D6"
+      ]
+    }
+  },
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.fruitproof.whatnext.debug",
+      "sha256_cert_fingerprints": [
+        "3C:C4:0C:B4:17:42:BC:91:8B:1F:AC:21:6C:7A:F2:1B:24:3B:DB:25:CD:EF:C8:BE:82:1F:E1:91:47:F6:2E:72"
+      ]
+    }
+  }
+]
