@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Konto löschen – What Next</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 34rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; color: #1b1b1f; }
+  h1 { font-size: 1.4rem; color: #3355cc; }
+  li { margin: .4rem 0; }
+  button { font: inherit; padding: .6rem 1rem; border: 0; border-radius: .5rem; background: #3355cc; color: #fff; cursor: pointer; }
+  button.danger { background: #b3261e; }
+  button[disabled] { opacity: .5; cursor: default; }
+  .small { color: #5e5e66; font-size: .9rem; }
+  .box { border: 1px solid #d0d0d8; border-radius: .5rem; padding: 1rem; margin: 1rem 0; }
+  [hidden] { display: none; }
+</style>
+</head>
+<body>
+<h1>Konto der App „What Next“ löschen</h1>
+<p>Ein Konto gibt es nur, wenn du dich in der App mit Google angemeldet hast, um Gruppen zu nutzen.
+Am einfachsten löschst du es in der App unter <b>Einstellungen › Konto › Konto löschen</b>.
+Ohne App geht es hier.</p>
+
+<h2>Was gelöscht wird</h2>
+<ul>
+  <li>dein Konto (Nutzerkennung, E-Mail-Adresse und Name aus der Google-Anmeldung)</li>
+  <li>deine Mitgliedschaft in allen Gruppen; Gruppen, in denen du das letzte Mitglied bist, mit allen Aufgaben und dem Verlauf</li>
+  <li>offene Einladungen, die du verschickt hast</li>
+  <li>die Push-Kennungen deiner Geräte</li>
+</ul>
+<p><b>Was bleibt:</b> deine früheren, verschlüsselten Änderungen in Gruppen mit anderen Mitgliedern (z. B. Erledigungen), damit deren Verlauf vollständig bleibt.
+Sie sind danach mit keinem Konto mehr verknüpft. Private Aufgaben auf deinen Geräten sind davon nicht betroffen; sie verschwinden erst, wenn du die App deinstallierst.</p>
+<p>Die Löschung erfolgt sofort und lässt sich nicht rückgängig machen.</p>
+
+<div class="box">
+  <p id="step1"><button id="signin" type="button">Mit Google anmelden</button></p>
+  <div id="step2" hidden>
+    <p>Angemeldet als <b id="who"></b>.</p>
+    <p><label><input id="sure" type="checkbox"> Ich möchte dieses Konto endgültig löschen.</label></p>
+    <p><button id="delete" class="danger" type="button" disabled>Konto jetzt löschen</button>
+       <button id="other" type="button">Anderes Konto</button></p>
+  </div>
+  <p id="state" class="small" role="status"></p>
+</div>
+
+<p class="small">Fragen: <a href="mailto:SUPPORT_MAIL">SUPPORT_MAIL</a> ·
+<a href="datenschutz">Datenschutzerklärung</a></p>
+
+<script type="module">
+  import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js';
+  import { GoogleAuthProvider, getAuth, signInWithPopup, signOut } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js';
+  import { getFunctions, httpsCallable } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-functions.js';
+
+  // Öffentliche Web-Konfiguration des Firebase-Projekts (keine Geheimnisse). TODO Nico: Web-App registrieren, Werte eintragen.
+  const app = initializeApp({
+    apiKey: 'WEB_API_KEY',
+    authDomain: 'what-next-fruit-proof.firebaseapp.com',
+    projectId: 'what-next-fruit-proof',
+    appId: 'WEB_APP_ID'
+  });
+  const auth = getAuth(app);
+  const deleteAccount = httpsCallable(getFunctions(app, 'europe-west3'), 'deleteAccount');
+  const $ = (id) => document.getElementById(id);
+  const state = (t) => { $('state').textContent = t; };
+
+  function show(user) {
+    $('step1').hidden = !!user;
+    $('step2').hidden = !user;
+    if (user) $('who').textContent = user.email || user.uid;
+    $('sure').checked = false;
+    $('delete').disabled = true;
+  }
+
+  auth.onAuthStateChanged(show);
+  $('signin').addEventListener('click', async () => {
+    state('');
+    try { await signInWithPopup(auth, new GoogleAuthProvider()); }
+    catch (e) { state('Anmeldung fehlgeschlagen: ' + (e.code || e.message)); }
+  });
+  $('other').addEventListener('click', () => signOut(auth));
+  $('sure').addEventListener('change', () => { $('delete').disabled = !$('sure').checked; });
+  $('delete').addEventListener('click', async () => {
+    $('delete').disabled = true;
+    state('Wird gelöscht …');
+    try {
+      const r = await deleteAccount();
+      await signOut(auth).catch(() => {});
+      state(`Konto gelöscht. Ausgetreten aus ${r.data.left} Gruppe(n), ${r.data.deleted} Gruppe(n) gelöscht.`);
+    } catch (e) {
+      $('delete').disabled = false;
+      state('Löschen fehlgeschlagen: ' + (e.code || e.message) + '. Bitte später erneut versuchen oder per Mail melden.');
+    }
+  });
+</script>
+</body>
+</html>
