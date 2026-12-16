@@ -53,12 +53,12 @@ Sie sind danach mit keinem Konto mehr verknüpft. Private Aufgaben auf deinen Ge
   import { GoogleAuthProvider, getAuth, signInWithPopup, signOut } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js';
   import { getFunctions, httpsCallable } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-functions.js';
 
-  // Öffentliche Web-Konfiguration des Firebase-Projekts (keine Geheimnisse). TODO Nico: Web-App registrieren, Werte eintragen.
+  // Öffentliche Web-Konfiguration des Firebase-Projekts (Web-App "What Next Web", keine Geheimnisse).
   const app = initializeApp({
-    apiKey: 'WEB_API_KEY',
+    apiKey: 'AIzaSyD1Rzyj_6pgWGjhL52UlHESnYicqn-egGM',
     authDomain: 'what-next-fruit-proof.firebaseapp.com',
     projectId: 'what-next-fruit-proof',
-    appId: 'WEB_APP_ID'
+    appId: '1:1086955481512:web:cc88e7b2681b6f3083159d'
   });
   const auth = getAuth(app);
   const deleteAccount = httpsCallable(getFunctions(app, 'europe-west3'), 'deleteAccount');
