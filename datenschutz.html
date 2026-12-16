@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Datenschutzerklärung – What Next</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 42rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.55; color: #1b1b1f; }
+  h1 { font-size: 1.5rem; color: #3355cc; }
+  h2 { font-size: 1.15rem; margin-top: 1.8rem; }
+  h3 { font-size: 1rem; }
+  li { margin: .3rem 0; }
+  a { color: #3355cc; }
+</style>
+</head>
+<body>
+<h1>Datenschutzerklärung für die App „What Next“</h1>
+<p>Stand: 16. Dezember 2026</p>
+<h2>1. Verantwortlicher</h2>
+<p>Nico Schmelzle<br />
+E-Mail: <a href="mailto:fruitproof.support@gmail.com">fruitproof.support@gmail.com</a></p>
+<h2>2. Das Wichtigste in Kürze</h2>
+<ul>
+<li>Ohne Gruppen bleiben alle Daten auf deinem Gerät. Die App sendet dann nichts an mich oder an Dritte.</li>
+<li>Nur wenn du eine Gruppe nutzt, meldest du dich mit deinem Google-Konto an. Dann werden Gruppendaten über Google Firebase synchronisiert.</li>
+<li>Die Inhalte deiner Gruppen (Aufgaben, Notizen, Kategorien, Erledigungen, Gruppenname) sind Ende-zu-Ende-verschlüsselt. Weder ich noch Google können sie lesen.</li>
+<li>Keine Werbung, kein Tracking, keine Nutzungsanalyse.</li>
+</ul>
+<h2>3. Nutzung ohne Gruppen</h2>
+<ul>
+<li>Aufgaben, Einstellungen und Verlauf werden nur lokal auf deinem Gerät gespeichert.</li>
+<li>Android-Sicherung: Wenn du die Sicherung deines Geräts aktiviert hast, sichert Android die App-Daten in deinem Google-Konto. Das steuerst du in den Android-Einstellungen; ich habe darauf keinen Zugriff.</li>
+<li>Export und automatischer Export: Dateien entstehen nur, wenn du das auslöst oder einschaltest, und werden an dem Ort gespeichert, den du auswählst (z. B. ein Ordner in Google Drive). Die App überträgt sie nicht selbst an andere.</li>
+<li>Erinnerungen werden auf dem Gerät geplant und angezeigt.</li>
+</ul>
+<h2>4. Nutzung mit Gruppen</h2>
+<h3>4.1 Anmeldung (Firebase Authentication)</h3>
+<p>Für Gruppen meldest du dich mit deinem Google-Konto an. Dabei werden verarbeitet:
+- E-Mail-Adresse, Name und Profilbild-Adresse deines Google-Kontos
+- eine Nutzerkennung (Firebase-UID)
+- IP-Adresse und technische Gerätedaten (Betriebssystem, Gerätemodell, App- und SDK-Version), von Google zum Schutz vor Missbrauch bei der Anmeldung</p>
+<h3>4.2 Synchronisation (Cloud Firestore)</h3>
+<p>Gespeichert werden auf Servern von Google in Frankfurt (Region europe-west3):
+- verschlüsselt: alle Inhalte der Gruppe (siehe Punkt 2)
+- unverschlüsselt, weil für die Zugriffsregeln nötig: Gruppenkennung, Nutzerkennungen der Mitglieder und ihre Rolle (Admin/Mitglied), Zeitpunkte der Änderungen und wer sie hochgeladen hat (als Nutzerkennung), offene Einladungen mit der E-Mail-Adresse der eingeladenen Person
+- Wer eine Aufgabe erledigt hat, wird nicht gespeichert.</p>
+<p>Den Schlüssel einer Gruppe kennen nur die Geräte der Mitglieder. Er wird über den Einladungslink oder QR-Code weitergegeben, nie an den Server, und auf dem Gerät gespeichert (auch in der Android-Sicherung).</p>
+<h3>4.3 Benachrichtigungen bei Änderungen (Firebase Cloud Messaging, Cloud Functions)</h3>
+<p>Damit andere Mitglieder über Änderungen informiert werden, speichert die App ein Push-Token deines Geräts zu deiner Nutzerkennung. Eine Serverfunktion (Region europe-west3) schickt bei neuen Änderungen eine Benachrichtigung ohne Inhalt an die Geräte der Gruppe. Dafür verarbeitet Google zusätzlich eine Installationskennung und die App-Version.</p>
+<h3>4.4 Schutz vor Missbrauch (Firebase App Check)</h3>
+<p>Ab der Version im Play Store weist die App über Google Play Integrity nach, dass Anfragen von der echten App kommen. Dabei werden technische Gerätedaten an Google übermittelt.</p>
+<h2>5. Empfänger und Auftragsverarbeitung</h2>
+<ul>
+<li>Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland, als Auftragsverarbeiter (Firebase). Es gelten die Datenverarbeitungsbedingungen von Google Cloud/Firebase.</li>
+<li>Gruppendaten liegen in Frankfurt. Einzelne Dienste (Anmeldung, Push) können Daten auch in den USA verarbeiten. Google LLC ist nach dem EU-US Data Privacy Framework zertifiziert; zusätzlich gelten Standardvertragsklauseln.</li>
+<li>Mitglieder deiner Gruppe sehen die Inhalte der Gruppe und die Mitgliederliste.</li>
+<li>Keine Weitergabe zu Werbe- oder Analysezwecken.</li>
+</ul>
+<h2>6. Rechtsgrundlagen</h2>
+<ul>
+<li>Art. 6 Abs. 1 lit. b DSGVO: Bereitstellung der Gruppen- und Synchronisationsfunktion, die du nutzen möchtest.</li>
+<li>Art. 6 Abs. 1 lit. f DSGVO: Schutz vor Missbrauch (IP-Adresse bei der Anmeldung, App Check). Berechtigtes Interesse ist der sichere Betrieb.</li>
+</ul>
+<h2>7. Speicherdauer und Löschung</h2>
+<ul>
+<li>Kontodaten und Push-Token: bis du dein Konto löschst.</li>
+<li>Gruppendaten: bis die Gruppe gelöscht wird. Verlässt das letzte Mitglied eine Gruppe, wird sie samt Verlauf gelöscht.</li>
+<li>Wenn du austrittst oder dein Konto löschst, bleiben deine früheren verschlüsselten Änderungen in der Gruppe erhalten (sonst würden Erledigungen der anderen fehlen). Sie sind nur noch mit einer Nutzerkennung verknüpft, zu der kein Konto mehr existiert.</li>
+<li>Einladungen verfallen nach Ablauf oder Nutzung.</li>
+</ul>
+<h3>Konto löschen</h3>
+<ul>
+<li>In der App: Einstellungen &gt; Konto &gt; Konto löschen.</li>
+<li>Ohne App: <a href="konto-loeschen">ultimorefugio.github.io/konto-loeschen</a></li>
+</ul>
+<h2>8. Deine Rechte</h2>
+<p>Du hast das Recht auf Auskunft (Art. 15), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch gegen Verarbeitungen nach Art. 6 Abs. 1 lit. f (Art. 21 DSGVO). Wende dich dafür an die Adresse in Punkt 1.</p>
+<p>Du kannst dich bei einer Datenschutz-Aufsichtsbehörde beschweren, z. B. bei der für deinen Wohnort zuständigen.</p>
+<h2>9. Berechtigungen der App</h2>
+<ul>
+<li>Benachrichtigungen: für Erinnerungen und Hinweise auf Gruppenänderungen</li>
+<li>Wecker und Erinnerungen (exakte Alarme): optional, für pünktliche Erinnerungen</li>
+<li>Start nach Neustart: um Erinnerungen neu zu planen</li>
+<li>Internet: nur für Gruppen</li>
+</ul>
+<h2>10. Änderungen</h2>
+<p>Ändert sich die App so, dass andere Daten verarbeitet werden, passe ich diese Erklärung an. Es gilt die jeweils auf dieser Seite veröffentlichte Fassung.</p>
+</body>
+</html>
