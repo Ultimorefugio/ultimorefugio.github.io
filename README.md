@@ -5,4 +5,4 @@ Webseite zur App „What Next“ (GitHub Pages).
 - `.well-known/assetlinks.json`: Android App Links für Einladungslinks (Release- und Debug-App). Der Fingerabdruck des Play-App-Signaturschlüssels kommt vor dem Store-Launch dazu.
 - `.nojekyll`: sorgt dafür, dass GitHub Pages den Ordner `.well-known` ausliefert.
 - `konto-loeschen.html`: Kontolöschung ohne App (Play-Pflicht), Google-Anmeldung per Firebase JS, ruft die Cloud Function `deleteAccount`.
-- Datenschutzerklärung folgt vor dem Launch.
+- `datenschutz.html`: Datenschutzerklärung (Quelle: Entwurf in den Projektdateien, launch/datenschutz-entwurf.md).
