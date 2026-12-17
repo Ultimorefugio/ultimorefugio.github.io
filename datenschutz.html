@@ -36,15 +36,19 @@ E-Mail: <a href="mailto:fruitproof.support@gmail.com">fruitproof.support@gmail.c
 </ul>
 <h2>4. Nutzung mit Gruppen</h2>
 <h3>4.1 Anmeldung (Firebase Authentication)</h3>
-<p>Für Gruppen meldest du dich mit deinem Google-Konto an. Dabei werden verarbeitet:
-- E-Mail-Adresse, Name und Profilbild-Adresse deines Google-Kontos
-- eine Nutzerkennung (Firebase-UID)
-- IP-Adresse und technische Gerätedaten (Betriebssystem, Gerätemodell, App- und SDK-Version), von Google zum Schutz vor Missbrauch bei der Anmeldung</p>
+<p>Für Gruppen meldest du dich mit deinem Google-Konto an. Dabei werden verarbeitet:</p>
+<ul>
+<li>E-Mail-Adresse, Name und Profilbild-Adresse deines Google-Kontos</li>
+<li>eine Nutzerkennung (Firebase-UID)</li>
+<li>IP-Adresse und technische Gerätedaten (Betriebssystem, Gerätemodell, App- und SDK-Version), von Google zum Schutz vor Missbrauch bei der Anmeldung</li>
+</ul>
 <h3>4.2 Synchronisation (Cloud Firestore)</h3>
-<p>Gespeichert werden auf Servern von Google in Frankfurt (Region europe-west3):
-- verschlüsselt: alle Inhalte der Gruppe (siehe Punkt 2)
-- unverschlüsselt, weil für die Zugriffsregeln nötig: Gruppenkennung, Nutzerkennungen der Mitglieder und ihre Rolle (Admin/Mitglied), Zeitpunkte der Änderungen und wer sie hochgeladen hat (als Nutzerkennung), offene Einladungen mit der E-Mail-Adresse der eingeladenen Person
-- Wer eine Aufgabe erledigt hat, wird nicht gespeichert.</p>
+<p>Gespeichert werden auf Servern von Google in Frankfurt (Region europe-west3):</p>
+<ul>
+<li>verschlüsselt: alle Inhalte der Gruppe (siehe Punkt 2)</li>
+<li>unverschlüsselt, weil für die Zugriffsregeln nötig: Gruppenkennung, Nutzerkennungen der Mitglieder und ihre Rolle (Admin/Mitglied), Zeitpunkte der Änderungen und wer sie hochgeladen hat (als Nutzerkennung), offene Einladungen mit der E-Mail-Adresse der eingeladenen Person</li>
+<li>Wer eine Aufgabe erledigt hat, wird nicht gespeichert.</li>
+</ul>
 <p>Den Schlüssel einer Gruppe kennen nur die Geräte der Mitglieder. Er wird über den Einladungslink oder QR-Code weitergegeben, nie an den Server, und auf dem Gerät gespeichert (auch in der Android-Sicherung).</p>
 <h3>4.3 Benachrichtigungen bei Änderungen (Firebase Cloud Messaging, Cloud Functions)</h3>
 <p>Damit andere Mitglieder über Änderungen informiert werden, speichert die App ein Push-Token deines Geräts zu deiner Nutzerkennung. Eine Serverfunktion (Region europe-west3) schickt bei neuen Änderungen eine Benachrichtigung ohne Inhalt an die Geräte der Gruppe. Dafür verarbeitet Google zusätzlich eine Installationskennung und die App-Version.</p>
